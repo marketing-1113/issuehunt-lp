@@ -1,15 +1,21 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
+<script>if(!/(^|\.)biz-dev\.net$/.test(location.hostname)){var m=document.createElement("meta");m.name="robots";m.content="noindex, nofollow";document.head.appendChild(m);}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>次にサイバー攻撃で狙われるのは、あなたの会社かもしれません。｜地方のEC・通販企業向け 脆弱性診断｜IssueHunt One</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <meta name="description" content="地方のEC・通販企業の方へ。カード情報を狙う攻撃は、会社の大きさや場所を選びません。通販サイトの脆弱性診断を、全国どこからでもオンラインで。直し方まで報告します。費用は一般的な脆弱性診断の相場より格安です。">
-
+<!-- Google Tag Manager -->
+<script>if(/(^|\.)biz-dev\.net$/.test(location.hostname))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N3TW5M2S');</script>
+<!-- End Google Tag Manager -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -618,10 +624,13 @@ h1,h2,h3,summary,.fv-points li,.fv .sub,.sec-lead,.loss-card p,.worry-card p,.an
 .wish input{margin:0;accent-color:var(--red,#d33)}
 .form-case{margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--ink,#222)}
 .form-case b{display:inline-block;font-size:11px;color:#fff;background:var(--ink,#222);border-radius:3px;padding:0 6px;margin-right:6px}
+
+/* ===== AIっぽい見た目を外す ===== */
+.feature.noimg{grid-template-columns:1fr;max-width:780px;margin-inline:auto}
+.trust-dark{background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) !important;background-size:32px 32px !important}
 </style>
 </head>
 <body>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -780,16 +789,14 @@ h1,h2,h3,summary,.fv-points li,.fv .sub,.sec-lead,.loss-card p,.worry-card p,.an
 <p class="body">診断専用のAIがサイトの入口を広く洗い出し、攻撃のシナリオを作ります。<strong>検査する画面の一覧を、お客様が用意する必要はありません。</strong>会員ページや決済のような込み入った処理は、診断員が実際に手を動かして<span class="nw">確かめます。</span></p>
 </div>
 </article>
-<article class="feature rev">
-<div class="f-img"><img alt="フクロウのマスコットが診断結果の報告書を、サイトの制作を担当する人に渡している様子" class="ph" height="736" loading="lazy" src="assets/broad_handoff.webp" width="1200"/></div>
+<article class="feature noimg">
 <div>
 <span class="f-label"><b>02</b>特長</span>
 <h3>直し方まで<wbr/>分かるから、<br/><span class="grad-text">制作会社に<wbr/>修正を<wbr/>頼める</span>。</h3>
 <p class="body">見つかった脆弱性ごとに、具体的な直し方を提案します。どこをどう試したかもすべてお渡しするので、<strong>制作会社と同じレポートを見ながら修正を依頼することができます</strong>。問題が見つからなかった箇所も「調べて、問題がなかった」と分かるので、社内やお取引先への説明にも使えます。</p>
 </div>
 </article>
-<article class="feature">
-<div class="f-img"><img alt="調べた場所から直し方まで、順に見えるパネルをのぞくフクロウのマスコット" class="ph" height="687" loading="lazy" src="assets/point3.webp" width="1200"/></div>
+<article class="feature noimg">
 <div>
 <span class="f-label"><b>03</b>特長</span>
 <h3>直ったか<wbr/>どうかを、<br/>もう<wbr/>一度<wbr/>確かめる。</h3>
@@ -952,7 +959,7 @@ function lpSource(){try{var v=new URLSearchParams(location.search).get('marche_l
     if (badTel) { err2.textContent = '電話番号を入力してください。'; err2.style.display = 'block'; tel.focus(); return; }
     var btn = form.querySelector('button[type=submit]');
     if (btn.disabled) return;
-    err2.textContent = '確認用のページのため、送信はされません。'; err2.style.display = 'block'; return;
+    if (!(/(^|\.)biz-dev\.net$/.test(location.hostname))) { err2.textContent = '確認用の表示のため、送信はされません（biz-dev.net に置いたときだけ送信されます）。'; err2.style.display = 'block'; return; }
     btn.disabled = true; err2.style.display = 'none';
     var fields = [];
     var w = form.querySelector('input[name=wish]:checked'), wish = w ? '【ご希望】' + w.value : '';

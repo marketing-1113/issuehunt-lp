@@ -2,10 +2,17 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>if(!/(^|\.)biz-dev\.net$/.test(location.hostname)){var m=document.createElement("meta");m.name="robots";m.content="noindex, nofollow";document.head.appendChild(m);}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <title>人事・経理SaaS向け 脆弱性診断｜IssueHunt One</title>
 <meta name="description" content="人事・経理SaaSの開発責任者様へ。見つけて終わりにしない、直し方まで提案する脆弱性診断。導入企業の7割が上場企業。">
+<!-- Google Tag Manager -->
+<script>if(/(^|\.)biz-dev\.net$/.test(location.hostname))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N3TW5M2S');</script>
+<!-- End Google Tag Manager -->
 <style>img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -424,6 +431,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <div class="mcta"><a class="btn" href="#form">無料で相談する</a></div>
 
 <script>
+var HS_PORTAL='22268546',HS_FORM='6ee6f150-7fff-4c2d-a6e7-815890580624';
+function hsCookie(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';}
+function lpSource(){try{var v=new URLSearchParams(location.search).get('marche_lp_cv');return v?v.slice(0,40):'unknown';}catch(e){return 'unknown';}}
 var form=document.getElementById('form');
 form.addEventListener('submit',function(e){
   e.preventDefault();
@@ -435,8 +445,18 @@ form.addEventListener('submit',function(e){
   });
   if(bad){bad.focus();return;}
   var btn=form.querySelector('button[type=submit]'),err=form.querySelector('.form-err');
-  if(btn.disabled)return;
-  err.textContent='確認用のページのため、送信はされません。';err.hidden=false;
+    if (btn.disabled) return;
+    if (!(/(^|\.)biz-dev\.net$/.test(location.hostname))) { err.textContent='確認用の表示のため、送信はされません（biz-dev.net に置いたときだけ送信されます）。'; err.hidden=false; return; }
+  btn.disabled=true;err.hidden=true;
+  var fields=[];
+  ['company','lastname','firstname','email','phone','message'].forEach(function(n){var el=form.elements[n];if(el&&el.value.trim())fields.push({objectTypeId:'0-1',name:n,value:el.value.trim()});});
+  fields.push({objectTypeId:'0-1',name:'marche_lp_cv',value:lpSource()});
+  var ctx={pageUri:location.href,pageName:document.title},hutk=hsCookie('hubspotutk');if(hutk)ctx.hutk=hutk;
+  fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+HS_PORTAL+'/'+HS_FORM,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:ctx})})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);
+    try{var p=location.pathname.replace(/index\.html$/,'');if(p.slice(-1)!=='/')p+='/';sessionStorage.setItem('lp_cv_pending',JSON.stringify({p:p+'thanks/',t:Date.now()}));}catch(e){}
+    location.href='thanks/';})
+  .catch(function(){err.hidden=false;btn.disabled=false;});
 });
 </script>
 
