@@ -71,8 +71,7 @@ a{color:inherit}
 
 /* coupon form */
 .ad-r{padding:22px 24px 26px;background:var(--paper)}
-.coupon{border:2px dashed var(--ai);padding:20px 20px 18px;position:relative}
-.coupon::before{content:"✂ キリトリ";position:absolute;top:-12px;left:14px;background:var(--paper);padding:0 8px;font-family:var(--kaku);font-weight:700;font-size:12px;color:var(--ai);letter-spacing:.1em}
+.coupon{border:1.5px solid var(--ai);padding:20px 20px 18px;position:relative}
 .coupon h2{font-family:var(--mincho);font-weight:900;font-size:22px;color:var(--ai);text-align:center;line-height:1.4}
 .coupon .free{display:block;text-align:center;margin-top:4px;font-family:var(--kaku);font-weight:900;font-size:13px;color:var(--shu);letter-spacing:.1em}
 .form{display:grid;gap:10px;margin-top:14px}
@@ -253,7 +252,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
           <div><span>画面一覧の</span><b>作成は不要</b></div>
         </div>
         <div class="cred">
-          <div class="cred-i"><span class="seal">基準<br>適合</span><p><b>情報セキュリティサービス基準 適合</b>経済産業省／登録番号 025-0033-20</p></div>
+          <div class="cred-i"><p><b>情報セキュリティサービス基準 適合</b>経済産業省／登録番号 025-0033-20</p></div>
           <div class="cred-i"><p class="big">7<small>割</small></p><p><b>上場企業が導入</b>導入企業に占める上場企業の割合</p></div>
         </div>
       </div>
@@ -272,7 +271,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
             <div class="field"><label for="f-msg">備考<span class="opt">任意</span></label><textarea id="f-msg" name="message"></textarea></div>
             <button class="btn" type="submit">無料で相談する</button>
             <p class="form-err" hidden>送信できませんでした。時間をおいて、もう一度お試しください。</p>
-            <p class="fine">担当者より通常2営業日以内にご連絡します。送信内容はプライバシーポリシーに沿って取り扱います。</p>
+            <p class="fine">担当者より通常2営業日以内にご連絡します。送信内容は<a href="https://issuehunt.jp/policy" target="_blank" rel="noopener">プライバシーポリシー</a>に沿って取り扱います。</p>
           </form>
         </div>
       </div>
@@ -332,7 +331,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <p class="lead">見つかった問題ごとに、影響・再現手順・修正方法。検査した範囲もすべて開示します。</p>
     <div class="sheet">
       <div class="hdr"><span>脆弱性診断報告書　IH-2026-0413</span><span>重大度：高</span></div>
-      <span class="stamp" aria-label="要修正">要<br>修正</span>
       <h3>他テナントの請求書PDFをダウンロードできる</h3>
       <dl>
         <dt>対象</dt><dd>GET /api/v1/invoices/{id}/pdf</dd>
@@ -408,7 +406,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <details><summary>ソースコードを渡すのが不安です。</summary><div class="a"><p>取り扱い範囲や管理方法は、契約前に詳しくご説明します。秘密保持契約の締結にも対応します。IssueHunt One は経済産業省の「情報セキュリティサービス基準」に適合した脆弱性診断サービスとして登録されています。</p></div></details>
       <details><summary>本番環境に影響は出ませんか。</summary><div class="a"><p>検証環境での実施をおすすめしています。本番環境で行う場合は、実施日時や検査の強さを事前に取り決めたうえで進めます。</p></div></details>
       <details><summary>料金はどう決まりますか。</summary><div class="a"><p>検査するエンドポイント数に応じたプランでご案内します。範囲と日程を伺ったうえで、無料でお見積もりします。</p></div></details>
-      <details><summary>毎年、診断会社を変えています。単発でも頼めますか。</summary><div class="a"><p>承ることが可能です。単発だけではなく、年間複数回診断を実施するプランもご提供しております。</p></div></details>
+      <details><summary>毎年、診断会社を変えています。単発でも頼めますか。</summary><div class="a"><p>承ります。</p></div></details>
     </div>
   </div>
 </section>
@@ -427,11 +425,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </main>
 
 <div class="wrap foot-notes">※1 当社調べ。一般的なWebアプリケーション脆弱性診断（ツール＋手動）の価格との比較。対象範囲・条件により異なります。導入企業の声は IssueHunt One 公式サイト掲載の導入事例より抜粋（脆弱性診断以外のサービスの事例を含みます）。</div>
-<footer><div class="wrap"><span>IssueHunt株式会社</span><span>© IssueHunt, Inc.</span></div></footer>
+<footer><div class="wrap"><span>IssueHunt株式会社</span><span><a href="https://issuehunt.jp/policy" target="_blank" rel="noopener">プライバシーポリシー</a>　© IssueHunt, Inc.</span></div></footer>
 <div class="mcta"><a class="btn" href="#form">無料で相談する</a></div>
 
 <script>
-var HS_PORTAL='22268546',HS_FORM='6ee6f150-7fff-4c2d-a6e7-815890580624';
+var HS_PORTAL='22268546',HS_FORM=''; // ← 本番に上げるときに、このLP用のHubSpotフォームIDを入れてください
 function hsCookie(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';}
 function lpSource(){try{var v=new URLSearchParams(location.search).get('marche_lp_cv');return v?v.slice(0,40):'unknown';}catch(e){return 'unknown';}}
 var form=document.getElementById('form');
